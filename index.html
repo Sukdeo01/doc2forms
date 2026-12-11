@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doc2Form — Teacher Assessment &amp; Google Forms Studio</title>
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <div class="nav-left">
+        <img src="icons/icon-192.png" alt="Doc2Form" class="brand-logo">
+        <div>
+          <div class="brand-name">Doc2Form</div>
+          <div class="brand-tag">Teacher Assessment &amp; Google Forms Studio</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-view="workspace" type="button" role="tab">
+          Workspace <span id="review-count-badge" class="badge">0</span>
+        </button>
+        <button class="nav-tab" data-view="history" type="button" role="tab">History</button>
+        <button class="nav-tab" data-view="settings" type="button" role="tab">Settings</button>
+      </nav>
+
+      <div class="nav-right">
+        <button id="parser-mode-pill" class="pill pill-mode" type="button" title="Configure AI Engine in Settings">
+          Offline
+        </button>
+
+        <button id="btn-google-signin" class="btn-google" type="button">
+          <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span id="btn-google-signin-label">Sign in with Google</span>
+        </button>
+
+        <div id="user-chip" class="user-chip hidden">
+          <img id="user-avatar" class="user-avatar hidden" alt="">
+          <span id="user-email" class="user-email"></span>
+          <button id="btn-google-signout" class="btn btn-ghost btn-xs" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Global Banner & Progress -->
+    <div class="status-region">
+      <div id="global-banner" class="banner hidden" role="alert"></div>
+      <div id="loading-bar" class="loading-bar hidden">
+        <span class="spinner"></span>
+        <span id="loading-text">Processing document...</span>
+      </div>
+    </div>
+
+    <!-- VIEW 1: WORKSPACE -->
+    <main id="view-workspace" class="view-panel active">
+      <div class="workspace-grid">
+        <!-- LEFT COLUMN: Import & Teacher Generator -->
+        <aside class="panel-card left-pane">
+          <!-- Teacher Workflow Switcher -->
+          <div class="task-switcher">
+            <button id="task-btn-extract" class="task-btn active" data-task="extract" type="button">
+              Convert Existing Quiz
+            </button>
+            <button id="task-btn-generate" class="task-btn" data-task="generate" type="button">
+              Generate from Study Guide
+            </button>
+          </div>
+
+          <div class="sub-tabs">
+            <button class="sub-tab active" data-subtab="upload" type="button">Upload File</button>
+            <button class="sub-tab" data-subtab="drive" type="button">Google Drive</button>
+            <button class="sub-tab" data-subtab="paste" type="button">Paste Text</button>
+          </div>
+
+          <div class="mode-bar">
+            <span class="mode-label">Engine:</span>
+            <div class="segmented">
+              <button id="mode-btn-offline" class="seg-btn active" data-mode="offline" type="button">Offline</button>
+              <button id="mode-btn-ai" class="seg-btn" data-mode="ai" type="button">AI Mode</button>
+            </div>
+          </div>
+
+          <!-- Generator Config Card -->
+          <div id="generator-config-card" class="teacher-card hidden">
+            <div class="teacher-card-header">
+              <span class="teacher-card-title">Question Mix</span>
+              <span id="gen-total-pill" class="badge">8 questions</span>
+            </div>
+            <div class="mix-grid">
+              <label class="mix-field">
+                <span>Multiple Choice</span>
+                <input id="gen-mc-count" class="input input-num" type="number" min="0" max="40" value="5">
+              </label>
+              <label class="mix-field">
+                <span>Short Answer</span>
+                <input id="gen-sa-count" class="input input-num" type="number" min="0" max="30" value="2">
+              </label>
+              <label class="mix-field">
+                <span>Long Answer</span>
+                <input id="gen-la-count" class="input input-num" type="number" min="0" max="15" value="1">
+              </label>
+              <label class="mix-field">
+                <span>Checkboxes</span>
+                <input id="gen-cb-count" class="input input-num" type="number" min="0" max="20" value="0">
+              </label>
+              <label class="mix-field">
+                <span>True / False</span>
+                <input id="gen-tf-count" class="input input-num" type="number" min="0" max="20" value="0">
+              </label>
+            </div>
+
+            <div class="two-col-row">
+              <div>
+                <label class="field-label-sm" for="gen-grade-level">Grade Level</label>
+                <select id="gen-grade-level" class="select select-sm">
+                  <option value="Elementary">Elementary</option>
+                  <option value="Middle School">Middle School</option>
+                  <option value="High School" selected>High School</option>
+                  <option value="College / AP">College / AP</option>
+                  <option value="Adult / Professional">Adult / Professional</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label-sm" for="gen-difficulty">Difficulty</label>
+                <select id="gen-difficulty" class="select select-sm">
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Challenging">Challenging</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="field-label-sm" for="gen-instructions">Teacher Instructions (optional)</label>
+            <input id="gen-instructions" class="input" type="text" placeholder="e.g., Focus on chapter 4 vocabulary &amp; cause/effect">
+          </div>
+
+          <!-- Style & Format Reference -->
+          <details class="teacher-card style-ref-card">
+            <summary class="style-ref-summary">
+              <span>Style &amp; Format Reference (Optional)</span>
+              <span id="style-ref-badge" class="badge hidden">Attached</span>
+            </summary>
+            <p class="style-ref-hint">Upload an existing quiz or worksheet to match its question style, phrasing, and formatting.</p>
+            <div class="style-ref-actions">
+              <button id="btn-attach-style-ref" class="btn btn-secondary btn-xs" type="button">Attach Reference Doc</button>
+              <button id="btn-clear-style-ref" class="btn btn-ghost btn-xs hidden" type="button">Clear</button>
+              <input id="style-ref-input" type="file" accept=".pdf,.docx,.doc,.txt,.md,.rtf,.html,.htm" hidden>
+            </div>
+            <div id="style-ref-filename" class="style-ref-name hidden"></div>
+          </details>
+
+          <!-- Teacher Answer Sheet Options -->
+          <div class="teacher-card">
+            <label class="checkbox-row">
+              <input id="opt-create-answer-sheet" type="checkbox" checked>
+              <span><strong>Create separate Teacher Answer Sheet</strong> (answers, explanations &amp; rubrics)</span>
+            </label>
+            <label id="answer-free-row" class="checkbox-row sub-checkbox">
+              <input id="opt-student-answer-free" type="checkbox">
+              <span>Keep student Google Form answer-free (don't embed quiz keys in form)</span>
+            </label>
+          </div>
+
+          <!-- Subtab: Upload File -->
+          <div id="subtab-upload" class="subtab-panel active">
+            <div id="dropzone" class="dropzone" tabindex="0">
+              <div class="dropzone-icon">📄</div>
+              <div class="dropzone-title">Drop a document here or click to browse</div>
+              <div class="dropzone-hint">PDF, DOCX, DOC, TXT, MD, RTF, HTML, PNG/JPG</div>
+              <input id="file-input" type="file" accept=".pdf,.docx,.doc,.txt,.md,.rtf,.html,.htm,.png,.jpg,.jpeg,.webp" hidden>
+            </div>
+
+            <div class="upload-options">
+              <label class="checkbox-row">
+                <input id="opt-save-to-drive" type="checkbox">
+                <span>Also save uploaded file to my Google Drive</span>
+              </label>
+              <label class="checkbox-row">
+                <input id="opt-convert-doc-drive" type="checkbox">
+                <span>Convert Word (.doc/.docx/.rtf) via Google Drive</span>
+              </label>
+            </div>
+
+            <div class="quick-actions-row">
+              <button id="btn-load-sample" class="btn btn-secondary btn-sm" type="button">✨ Sample Quiz</button>
+              <button id="btn-load-sample-guide" class="btn btn-secondary btn-sm" type="button">📚 Sample Study Guide</button>
+            </div>
+          </div>
+
+          <!-- Subtab: Google Drive -->
+          <div id="subtab-drive" class="subtab-panel">
+            <div id="drive-auth-cta" class="empty-card">
+              <div class="empty-icon">☁️</div>
+              <h3>Connect Google Drive via Firebase</h3>
+              <p id="drive-cta-desc">Sign in with your Google account to browse Drive Docs, PDFs, and Word files, and save Google Forms directly to Drive.</p>
+              <div class="cta-actions">
+                <button id="btn-drive-connect" class="btn btn-primary btn-sm" type="button">Sign in with Google</button>
+                <button id="btn-drive-open-settings" class="btn btn-secondary btn-sm" type="button">Firebase Setup</button>
+              </div>
+            </div>
+
+            <div id="drive-browser" class="hidden">
+              <div class="drive-toolbar">
+                <input id="drive-search-input" class="input" type="search" placeholder="Search Google Drive...">
+                <button id="btn-drive-upload" class="btn btn-secondary btn-sm" type="button">+ Upload</button>
+                <input id="drive-upload-input" type="file" accept=".pdf,.docx,.doc,.txt,.md,.rtf,.html,.htm" hidden>
+                <button id="btn-drive-refresh" class="btn btn-icon" type="button" title="Refresh Drive files">↻</button>
+              </div>
+
+              <div class="chip-row">
+                <button class="chip active" data-filter="all" type="button">All</button>
+                <button class="chip" data-filter="gdoc" type="button">Google Docs</button>
+                <button class="chip" data-filter="pdf" type="button">PDF</button>
+                <button class="chip" data-filter="word" type="button">Word</button>
+              </div>
+
+              <div id="drive-file-list" class="file-list"></div>
+              <button id="btn-drive-more" class="btn btn-secondary btn-full hidden" type="button">Load More Files</button>
+            </div>
+          </div>
+
+          <!-- Subtab: Paste Text -->
+          <div id="subtab-paste" class="subtab-panel">
+            <input id="paste-title-input" class="input" type="text" placeholder="Document / Assessment Title (optional)">
+            <textarea id="paste-textarea" class="textarea" rows="10" placeholder="Paste quiz questions OR study guide / reading notes here..."></textarea>
+            <div class="paste-footer-row">
+              <button id="btn-paste-clear" class="btn btn-ghost btn-sm" type="button">Clear</button>
+              <button id="btn-parse-text" class="btn btn-primary btn-grow" type="button">Extract Questions →</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: Review, Edit & Export -->
+        <section class="panel-card right-pane">
+          <div id="review-empty" class="empty-hero">
+            <div class="empty-icon-lg">📝</div>
+            <h2>Ready to Build Your Google Form</h2>
+            <p>Upload a quiz, PDF, Word doc, or study guide on the left — or start with a sample to preview the teacher workflow.</p>
+            <div class="cta-actions">
+              <button id="btn-hero-sample-quiz" class="btn btn-primary" type="button">✨ Load Sample Quiz</button>
+              <button id="btn-hero-sample-guide" class="btn btn-secondary" type="button">📚 Try Study Guide Generator</button>
+              <button id="btn-review-add-blank" class="btn btn-ghost" type="button">Start Blank Form</button>
+            </div>
+          </div>
+
+          <div id="review-workspace" class="hidden">
+            <!-- Success Card -->
+            <div id="form-success-card" class="success-card hidden">
+              <div class="success-header">
+                <strong>✅ Google Form Created in Your Drive!</strong>
+                <button id="btn-dismiss-success" class="btn btn-ghost btn-xs" type="button">✕</button>
+              </div>
+              <div id="form-success-meta" class="success-meta"></div>
+              <div class="success-actions">
+                <a id="link-form-edit" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Open Form Editor ↗</a>
+                <a id="link-form-live" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Open Live Form ↗</a>
+                <a id="link-answer-sheet-gdoc" class="btn btn-secondary btn-sm hidden" target="_blank" rel="noopener">Teacher Answer Sheet Doc ↗</a>
+                <button id="btn-success-view-sheet" class="btn btn-secondary btn-sm hidden" type="button">Print / PDF Answer Sheet</button>
+              </div>
+            </div>
+
+            <!-- Form Meta -->
+            <div class="form-meta-card">
+              <input id="form-title-input" class="input input-title" type="text" placeholder="Assessment / Form Title">
+              <textarea id="form-desc-input" class="textarea textarea-sm" rows="2" placeholder="Form description / student instructions (optional)"></textarea>
+              <div class="form-meta-row">
+                <div class="meta-toggles">
+                  <label class="toggle-label">
+                    <input id="form-quiz-toggle" type="checkbox">
+                    <span>Quiz Mode (auto-grade in Form)</span>
+                  </label>
+                  <label class="toggle-label">
+                    <input id="form-answer-sheet-toggle" type="checkbox">
+                    <span>Separate Teacher Answer Sheet</span>
+                  </label>
+                </div>
+                <div class="meta-badges">
+                  <span id="review-points-pill" class="badge">0 Qs · 0 pts</span>
+                  <span id="parser-source-tag" class="meta-tag"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Strip -->
+            <div class="action-strip">
+              <button id="btn-add-question" class="btn btn-secondary btn-xs" type="button">+ Question</button>
+              <button id="btn-add-section" class="btn btn-secondary btn-xs" type="button">+ Section</button>
+              <button id="btn-reparse-ai" class="btn btn-secondary btn-xs hidden" type="button">✨ Re-run with AI</button>
+              <button id="btn-clear-draft" class="btn btn-ghost btn-xs danger-text" type="button">Clear Workspace</button>
+            </div>
+
+            <!-- Questions List -->
+            <div id="questions-container" class="questions-list"></div>
+
+            <!-- Sticky Export Bar -->
+            <div class="export-bar">
+              <button id="btn-create-form" class="btn btn-primary btn-grow" type="button">
+                Create Google Form
+              </button>
+              <button id="btn-view-answer-sheet" class="btn btn-secondary" type="button">
+                Answer Sheet
+              </button>
+              <button id="btn-apps-script" class="btn btn-secondary" type="button">
+                Apps Script
+              </button>
+              <button id="btn-export-json" class="btn btn-ghost" type="button">
+                JSON
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- VIEW 2: HISTORY -->
+    <section id="view-history" class="view-panel">
+      <div class="container-narrow">
+        <div class="section-header-row">
+          <h2>Created Google Forms &amp; Answer Sheets</h2>
+          <button id="btn-clear-history" class="btn btn-ghost btn-sm danger-text" type="button">Clear History</button>
+        </div>
+        <div id="history-list" class="history-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SETTINGS -->
+    <section id="view-settings" class="view-panel">
+      <div class="container-narrow settings-stack">
+        <!-- Firebase Google Sign-In Card -->
+        <div class="settings-card">
+          <div class="card-top-row">
+            <div>
+              <h3>Firebase Google Sign-In (Save Directly to Drive &amp; Forms)</h3>
+              <p class="settings-desc">Configure Firebase Authentication once so teachers simply click <strong>Sign in with Google</strong> to browse Drive and create Google Forms + Answer Sheets.</p>
+            </div>
+            <span id="firebase-status-badge" class="badge">Checking...</span>
+          </div>
+
+          <label class="field-label" for="firebase-snippet-input">Paste Firebase Config Snippet or JSON (from Firebase Console → Project Settings)</label>
+          <textarea id="firebase-snippet-input" class="textarea code-area" rows="5" placeholder='const firebaseConfig = {
+  apiKey: "AIza...",
+  authDomain: "your-app.firebaseapp.com",
+  projectId: "your-app",
+  appId: "1:123456:web:abcdef"
+};'></textarea>
+
+          <div class="settings-btn-row">
+            <button id="btn-save-firebase" class="btn btn-primary btn-sm" type="button">Save &amp; Initialize Firebase</button>
+            <button id="btn-clear-firebase" class="btn btn-ghost btn-sm" type="button">Clear Local Override</button>
+          </div>
+
+          <details class="setup-details">
+            <summary>4-Step Firebase + Cloudflare Pages Setup Guide</summary>
+            <ol class="setup-steps">
+              <li>Create a free project at <strong>console.firebase.google.com</strong> and register a <strong>Web App</strong> (`&lt;/&gt;`).</li>
+              <li>Go to <strong>Authentication → Sign-in method</strong> and enable <strong>Google</strong>.</li>
+              <li>Go to <strong>Authentication → Settings → Authorized domains</strong> and add your Cloudflare domain (e.g., <code id="current-hostname-code"></code> or your <code>*.pages.dev</code> domain).</li>
+              <li>In Google Cloud Console for that Firebase project, enable <strong>Google Forms API</strong> and <strong>Google Drive API</strong>. Either set <code>FIREBASE_API_KEY</code>, <code>FIREBASE_AUTH_DOMAIN</code>, <code>FIREBASE_PROJECT_ID</code>, <code>FIREBASE_APP_ID</code> in Cloudflare Pages Environment Variables, or paste the snippet above.</li>
+            </ol>
+          </details>
+        </div>
+
+        <!-- AI Extraction Card -->
+        <div class="settings-card">
+          <div class="card-top-row">
+            <div>
+              <h3>AI Extraction &amp; Study Guide Generation</h3>
+              <p class="settings-desc">Use shared Cloudflare Server AI (via <code>GEMINI_API_KEY</code> env var) or your own personal API key.</p>
+            </div>
+            <span id="server-ai-badge" class="badge">Checking...</span>
+          </div>
+
+          <label class="field-label" for="ai-provider-select">AI Provider</label>
+          <select id="ai-provider-select" class="select">
+            <option value="none">Auto (Use Cloudflare Server AI if available, else Offline)</option>
+            <option value="server">Shared Server AI (Cloudflare Environment Key)</option>
+            <option value="gemini">Google Gemini (Personal API Key — auto-retries across models)</option>
+            <option value="groq">Groq (Fast Free Tier — Personal API Key)</option>
+            <option value="openrouter">OpenRouter (Multi-Model — Personal API Key)</option>
+            <option value="openai">OpenAI (Personal API Key)</option>
+          </select>
+
+          <div id="ai-personal-fields" class="hidden">
+            <label class="field-label" for="ai-apikey-input">Personal API Key (stored in your browser)</label>
+            <div class="input-copy-row">
+              <input id="ai-apikey-input" class="input" type="password" placeholder="Paste API key...">
+              <button id="btn-toggle-apikey" class="btn btn-secondary btn-sm" type="button">Show</button>
+            </div>
+
+            <label class="field-label" for="ai-model-input">Model Name</label>
+            <div class="input-copy-row">
+              <input id="ai-model-input" class="input" type="text" list="ai-model-suggestions" placeholder="gemini-3.5-flash-lite">
+              <button id="btn-fetch-models" class="btn btn-secondary btn-sm hidden" type="button" title="Fetch live Gemini models active on your API key">Refresh Models</button>
+            </div>
+            <datalist id="ai-model-suggestions">
+              <option value="gemini-3.5-flash-lite"></option>
+              <option value="gemini-3.5-flash"></option>
+              <option value="gemini-3.5-pro"></option>
+              <option value="gemini-2.5-flash-lite"></option>
+              <option value="gemini-2.0-flash"></option>
+              <option value="llama-3.3-70b-versatile"></option>
+              <option value="llama-3.1-8b-instant"></option>
+              <option value="meta-llama/llama-3.3-70b-instruct:free"></option>
+              <option value="gpt-4o-mini"></option>
+              <option value="gpt-4o"></option>
+            </datalist>
+          </div>
+
+          <div class="settings-btn-row">
+            <button id="btn-test-ai" class="btn btn-secondary btn-sm" type="button">Test AI Connection</button>
+            <button id="btn-save-ai" class="btn btn-primary btn-sm" type="button">Save AI Settings</button>
+          </div>
+          <div id="ai-test-result" class="helper-msg hidden"></div>
+        </div>
+
+        <!-- Teacher Defaults -->
+        <div class="settings-card">
+          <h3>Teacher Defaults</h3>
+          <div class="two-col-row">
+            <div>
+              <label class="field-label" for="pref-quiz-mode">Default Quiz Mode</label>
+              <select id="pref-quiz-mode" class="select">
+                <option value="auto">Auto-detect (enable when keys exist)</option>
+                <option value="on">Always On</option>
+                <option value="off">Always Off</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="pref-grade-level">Default Grade Level</label>
+              <select id="pref-grade-level" class="select">
+                <option value="Elementary">Elementary</option>
+                <option value="Middle School">Middle School</option>
+                <option value="High School">High School</option>
+                <option value="College / AP">College / AP</option>
+                <option value="Adult / Professional">Adult / Professional</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="two-col-row">
+            <div>
+              <label class="field-label" for="pref-difficulty">Default Difficulty</label>
+              <select id="pref-difficulty" class="select">
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Challenging">Challenging</option>
+              </select>
+            </div>
+            <div class="pref-checks-col">
+              <label class="checkbox-row">
+                <input id="pref-default-answer-sheet" type="checkbox" checked>
+                <span>Default to separate Teacher Answer Sheet</span>
+              </label>
+              <label class="checkbox-row">
+                <input id="pref-auto-open" type="checkbox" checked>
+                <span>Open newly created Form in new tab</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Apps Script Modal -->
+  <div id="apps-script-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Google Apps Script (Zero-Setup Fallback)</h3>
+        <button id="btn-close-modal" class="btn btn-ghost btn-xs" type="button">✕</button>
+      </div>
+      <p class="modal-instructions">
+        1. Click <strong>Copy Script</strong>.<br>
+        2. Open <strong>script.new</strong>, replace starter code, paste, and click <strong>Run</strong>.
+      </p>
+      <textarea id="apps-script-code" class="textarea code-area" rows="13" readonly></textarea>
+      <div class="modal-actions">
+        <button id="btn-copy-script" class="btn btn-primary btn-sm" type="button">Copy Script</button>
+        <a href="https://script.new" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open script.new ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

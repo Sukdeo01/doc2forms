@@ -1,0 +1,19 @@
+Cellular Respiration Study Guide
+AP & Honors Biology Review Sheet
+
+Section 1: Overview & ATP
+Cellular Respiration: The metabolic pathway by which cells break down glucose in the presence of oxygen to produce ATP energy, carbon dioxide, and water.
+ATP (Adenosine Triphosphate): The primary energy-carrying molecule used to power cellular work across all living organisms.
+Mitochondria: The double-membraned organelle where the Krebs cycle and oxidative phosphorylation take place in eukaryotic cells.
+
+Section 2: Core Stages
+Glycolysis: The anaerobic first stage of cellular respiration that occurs in the cytoplasm and splits one glucose molecule into two pyruvate molecules, producing a net gain of 2 ATP and 2 NADH.
+Pyruvate Oxidation: The link reaction in the mitochondrial matrix that converts pyruvate into acetyl-CoA while releasing carbon dioxide.
+Krebs Cycle (Citric Acid Cycle): A cyclic series of reactions in the mitochondrial matrix that oxidizes acetyl-CoA, generating NADH, FADH2, 2 ATP, and CO2.
+Electron Transport Chain (ETC): A series of protein complexes embedded in the inner mitochondrial membrane that uses electrons from NADH and FADH2 to pump protons and drive chemiosmosis.
+Oxygen acts as the final electron acceptor at the end of the electron transport chain, combining with protons and electrons to form water.
+
+Section 3: Anaerobic Pathways
+Fermentation: An anaerobic process in the cytoplasm that regenerates NAD+ so glycolysis can continue producing small amounts of ATP when oxygen is unavailable.
+Lactic Acid Fermentation: Occurs in animal muscle cells during intense exercise when oxygen demand exceeds supply.
+Alcoholic Fermentation: Performed by yeast and some bacteria, converting pyruvate into ethanol and carbon dioxide.

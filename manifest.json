@@ -1,0 +1,21 @@
+{
+  "name": "Doc2Form — Teacher Assessment & Google Forms Studio",
+  "short_name": "Doc2Form",
+  "description": "Convert docs, PDFs, and study guides into Google Forms with separate Teacher Answer Sheets.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7fc",
+  "theme_color": "#673ab7",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

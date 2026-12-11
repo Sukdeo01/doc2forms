@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Answer Sheet — Doc2Form</title>
+  <link rel="icon" type="image/png" href="../../icons/favicon.png">
+  <link rel="stylesheet" href="answersheet.css">
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-brand">
+      <img src="../../icons/icon-192.png" alt="Doc2Form" class="toolbar-icon">
+      <span>Doc2Form · Teacher Answer Sheet</span>
+    </div>
+    <div class="toolbar-actions">
+      <button id="btn-print-pdf" class="btn btn-primary" type="button">Print / Save as PDF</button>
+      <button id="btn-save-gdoc" class="btn btn-secondary" type="button">Save to Google Docs</button>
+      <button id="btn-download-doc" class="btn btn-secondary" type="button">Download Word (.doc)</button>
+      <button id="btn-copy-text" class="btn btn-ghost" type="button">Copy Text Key</button>
+    </div>
+  </div>
+
+  <div id="status-banner" class="status-banner hidden no-print"></div>
+
+  <main id="sheet-root" class="sheet-container">
+    <div class="loading-state">Loading Teacher Answer Sheet...</div>
+  </main>
+
+  <script type="module" src="answersheet.js"></script>
+</body>
+</html>
